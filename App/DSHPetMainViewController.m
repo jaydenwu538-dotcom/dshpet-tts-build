@@ -4,6 +4,7 @@
 #import "DSHSecurityViewController.h"
 #import "DSHChatViewController.h"
 #import "DSHSystemViewController.h"
+#import "DSHAgentViewController.h"
 
 // 「操作」区行号：第 0 行是桌宠开关（UISwitch），不参与点击动作
 static const NSInteger kDSHRowToggle = 0;
@@ -98,7 +99,7 @@ static const NSInteger kDSHRowPreview = 3;
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
     if (section == 0) return self.statusItems.count;
     if (section == 1) return 4;
-    return 5;
+    return 6;
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
@@ -180,16 +181,21 @@ static const NSInteger kDSHRowPreview = 3;
             cell.imageView.image = [UIImage systemImageNamed:@"bubble.left.and.bubble.right.fill"];
             cell.imageView.tintColor = [UIColor systemTealColor];
         } else if (indexPath.row == 1) {
+            cell.textLabel.text = @"Agent（實驗）";
+            cell.detailTextLabel.text = @"API 模型自行看畫面、點按操作手機（最多 12 步）";
+            cell.imageView.image = [UIImage systemImageNamed:@"cpu"];
+            cell.imageView.tintColor = [UIColor systemPurpleColor];
+        } else if (indexPath.row == 2) {
             cell.textLabel.text = @"安全體檢";
             cell.detailTextLabel.text = @"啟動項、注入插件、SSH 暴露面（只讀，不改系統）";
             cell.imageView.image = [UIImage systemImageNamed:@"shield.lefthalf.filled"];
             cell.imageView.tintColor = [UIColor systemRedColor];
-        } else if (indexPath.row == 2) {
+        } else if (indexPath.row == 3) {
             cell.textLabel.text = @"系統狀態";
             cell.detailTextLabel.text = @"記憶體、磁碟、各程式占用（唯讀）";
             cell.imageView.image = [UIImage systemImageNamed:@"memorychip"];
             cell.imageView.tintColor = [UIColor systemIndigoColor];
-        } else if (indexPath.row == 3) {
+        } else if (indexPath.row == 4) {
             cell.textLabel.text = @"使用說明";
             cell.imageView.image = [UIImage systemImageNamed:@"info.circle"];
             cell.imageView.tintColor = [UIColor secondaryLabelColor];
@@ -231,10 +237,12 @@ static const NSInteger kDSHRowPreview = 3;
         if (indexPath.row == 0) {
             [self.navigationController pushViewController:[DSHChatViewController new] animated:YES];
         } else if (indexPath.row == 1) {
-            [self.navigationController pushViewController:[DSHSecurityViewController new] animated:YES];
+            [self.navigationController pushViewController:[DSHAgentViewController new] animated:YES];
         } else if (indexPath.row == 2) {
-            [self.navigationController pushViewController:[DSHSystemViewController new] animated:YES];
+            [self.navigationController pushViewController:[DSHSecurityViewController new] animated:YES];
         } else if (indexPath.row == 3) {
+            [self.navigationController pushViewController:[DSHSystemViewController new] animated:YES];
+        } else if (indexPath.row == 4) {
             [self showAbout];
         } else {
             [self shareReport];
