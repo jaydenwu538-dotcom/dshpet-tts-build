@@ -1,0 +1,333 @@
+﻿2026-12-20T11:58:35.2071820Z Current runner version: '2.338.2'
+2026-12-20T11:58:35.2092790Z ##[group]Runner Image Provisioner
+2026-12-20T11:58:35.2093500Z Hosted Compute Agent
+2026-12-20T11:58:35.2093920Z Version: 20261207.648
+2026-12-20T11:58:35.2094400Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-20T11:58:35.2094940Z Build Date: 2026-12-07T12:11:09Z
+2026-12-20T11:58:35.2095480Z Worker ID: {024ad90e-3ec7-4f97-af1b-1e706a6dbd70}
+2026-12-20T11:58:35.2096020Z Region: westus
+2026-12-20T11:58:35.2096440Z Cloud: MacCloud
+2026-12-20T11:58:35.2096850Z ##[endgroup]
+2026-12-20T11:58:35.2098020Z ##[group]Operating System
+2026-12-20T11:58:35.2098490Z macOS
+2026-12-20T11:58:35.2098850Z 26.7.3
+2026-12-20T11:58:35.2099240Z 25G342
+2026-12-20T11:58:35.2099640Z ##[endgroup]
+2026-12-20T11:58:35.2100040Z ##[group]Runner Image
+2026-12-20T11:58:35.2100490Z Image: macos-26-arm64
+2026-12-20T11:58:35.2100920Z Version: 20261215.0569.1
+2026-12-20T11:58:35.2101890Z Included Software: https://github.com/actions/runner-images/blob/macos-26-arm64/20261215.0569/images/macos/macos-26-arm64-Readme.md
+2026-12-20T11:58:35.2102940Z Image Release: https://github.com/actions/runner-images/releases/tag/macos-26-arm64%2F20261215.0569
+2026-12-20T11:58:35.2103830Z ##[endgroup]
+2026-12-20T11:58:35.2104760Z ##[group]GITHUB_TOKEN Permissions
+2026-12-20T11:58:35.2106280Z Contents: write
+2026-12-20T11:58:35.2106690Z Metadata: read
+2026-12-20T11:58:35.2107110Z ##[endgroup]
+2026-12-20T11:58:35.2108840Z Secret source: Actions
+2026-12-20T11:58:35.2109500Z Cache mode: write
+2026-12-20T11:58:35.2110010Z Prepare workflow directory
+2026-12-20T11:58:35.2429340Z Prepare all required actions
+2026-12-20T11:58:35.2488230Z Getting action download info
+2026-12-20T11:58:35.6081550Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-20T11:58:36.1721080Z Complete job name: build
+2026-12-20T11:58:36.2830100Z ##[group]Run actions/checkout@v4
+2026-12-20T11:58:36.2830980Z with:
+2026-12-20T11:58:36.2831430Z   repository: jaydenwu538-dotcom/dshpet-tts-build
+2026-12-20T11:58:36.2834740Z   token: ***
+2026-12-20T11:58:36.2835170Z   ssh-strict: true
+2026-12-20T11:58:36.2835580Z   ssh-user: git
+2026-12-20T11:58:36.2835970Z   persist-credentials: true
+2026-12-20T11:58:36.2836340Z   clean: true
+2026-12-20T11:58:36.2836680Z   sparse-checkout-cone-mode: true
+2026-12-20T11:58:36.2837100Z   fetch-depth: 1
+2026-12-20T11:58:36.2837540Z   fetch-tags: false
+2026-12-20T11:58:36.2837940Z   show-progress: true
+2026-12-20T11:58:36.2838280Z   lfs: false
+2026-12-20T11:58:36.2838600Z   submodules: false
+2026-12-20T11:58:36.2839090Z   set-safe-directory: true
+2026-12-20T11:58:36.2839510Z   allow-unsafe-pr-checkout: false
+2026-12-20T11:58:36.2840790Z ##[endgroup]
+2026-12-20T11:58:36.8842620Z Syncing repository: jaydenwu538-dotcom/dshpet-tts-build
+2026-12-20T11:58:36.8844870Z ##[group]Getting Git version info
+2026-12-20T11:58:36.8845990Z Working directory is '/Users/runner/work/dshpet-tts-build/dshpet-tts-build'
+2026-12-20T11:58:36.8847190Z [command]/opt/homebrew/bin/git version
+2026-12-20T11:58:36.9214360Z git version 2.56.1
+2026-12-20T11:58:36.9230710Z ##[endgroup]
+2026-12-20T11:58:36.9241410Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/93180a9f-c6d4-4410-b30e-507fe69e6223/.gitconfig'
+2026-12-20T11:58:36.9249710Z Temporarily overriding HOME='/Users/runner/work/_temp/93180a9f-c6d4-4410-b30e-507fe69e6223' before making global git config changes
+2026-12-20T11:58:36.9251090Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-20T11:58:36.9253750Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/dshpet-tts-build/dshpet-tts-build
+2026-12-20T11:58:36.9400900Z Deleting the contents of '/Users/runner/work/dshpet-tts-build/dshpet-tts-build'
+2026-12-20T11:58:36.9404410Z ##[group]Initializing the repository
+2026-12-20T11:58:36.9409970Z [command]/opt/homebrew/bin/git init /Users/runner/work/dshpet-tts-build/dshpet-tts-build
+2026-12-20T11:58:36.9703190Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-20T11:58:36.9705090Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-20T11:58:36.9705930Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-20T11:58:36.9706690Z hint: call:
+2026-12-20T11:58:36.9707240Z hint:
+2026-12-20T11:58:36.9707790Z hint: 	git config --global init.defaultBranch <name>
+2026-12-20T11:58:36.9708480Z hint:
+2026-12-20T11:58:36.9709140Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-20T11:58:36.9710020Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-20T11:58:36.9710870Z hint:
+2026-12-20T11:58:36.9711380Z hint: 	git branch -m <name>
+2026-12-20T11:58:36.9711890Z hint:
+2026-12-20T11:58:36.9712460Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-20T11:58:36.9713620Z Initialized empty Git repository in /Users/runner/work/dshpet-tts-build/dshpet-tts-build/.git/
+2026-12-20T11:58:36.9720080Z [command]/opt/homebrew/bin/git remote add origin https://github.com/jaydenwu538-dotcom/dshpet-tts-build
+2026-12-20T11:58:36.9856190Z ##[endgroup]
+2026-12-20T11:58:36.9859280Z ##[group]Disabling automatic garbage collection
+2026-12-20T11:58:36.9860720Z [command]/opt/homebrew/bin/git config --local gc.auto 0
+2026-12-20T11:58:36.9997050Z ##[endgroup]
+2026-12-20T11:58:36.9998360Z ##[group]Setting up auth
+2026-12-20T11:58:37.0007060Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-20T11:58:37.0134680Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-20T11:58:37.1562320Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-20T11:58:37.1642010Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-20T11:58:37.3026450Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-20T11:58:37.3076720Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-20T11:58:37.4070350Z [command]/opt/homebrew/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-20T11:58:37.4161290Z ##[endgroup]
+2026-12-20T11:58:37.4162010Z ##[group]Fetching the repository
+2026-12-20T11:58:37.4167280Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +0e4fa583f9fe2e8ce7f844aec289a61b2a357420:refs/remotes/origin/main
+2026-12-20T11:58:37.8455100Z From https://github.com/jaydenwu538-dotcom/dshpet-tts-build
+2026-12-20T11:58:37.8456350Z  * [new ref]         0e4fa583f9fe2e8ce7f844aec289a61b2a357420 -> origin/main
+2026-12-20T11:58:37.8458770Z ##[endgroup]
+2026-12-20T11:58:37.8459530Z ##[group]Determining the checkout info
+2026-12-20T11:58:37.8460840Z ##[endgroup]
+2026-12-20T11:58:37.8468720Z [command]/opt/homebrew/bin/git sparse-checkout disable
+2026-12-20T11:58:37.8557520Z [command]/opt/homebrew/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-20T11:58:37.8630910Z ##[group]Checking out the ref
+2026-12-20T11:58:37.8640190Z [command]/opt/homebrew/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-20T11:58:37.9112890Z Switched to a new branch 'main'
+2026-12-20T11:58:37.9122450Z branch 'main' set up to track 'origin/main'.
+2026-12-20T11:58:37.9125230Z ##[endgroup]
+2026-12-20T11:58:37.9254060Z [command]/opt/homebrew/bin/git log -1 --format=%H
+2026-12-20T11:58:37.9350860Z 0e4fa583f9fe2e8ce7f844aec289a61b2a357420
+2026-12-20T11:58:37.9791350Z ##[group]Run brew install ldid xz make dpkg || true
+2026-12-20T11:58:37.9793170Z [36;1mbrew install ldid xz make dpkg || true[0m
+2026-12-20T11:58:37.9893570Z shell: /bin/bash -e {0}
+2026-12-20T11:58:37.9895710Z ##[endgroup]
+2026-12-20T11:58:40.6472200Z [33mWarning:[0m xz 5.8.5 is already installed and up-to-date.
+2026-12-20T11:58:40.6473580Z To reinstall 5.8.5, run:
+2026-12-20T11:58:40.6474490Z   brew reinstall xz
+2026-12-20T11:58:41.2680750Z [32m==>[0m [1mDownloading bottle manifests[0m
+2026-12-20T11:58:41.2742260Z ✔︎ Bottle Manifest ldid (2.1.5_2)
+2026-12-20T11:58:41.2742890Z ✔︎ Bottle Manifest make (4.4.1)
+2026-12-20T11:58:41.2743680Z ✔︎ Bottle Manifest dpkg (1.23.12)
+2026-12-20T11:58:41.3371830Z [34m==>[0m [1mWould install 3 formulae:[0m
+2026-12-20T11:58:41.3403920Z ldid  2.1.5_2  (75.2KB)
+2026-12-20T11:58:41.3404710Z make  4.4.1    (430.2KB)
+2026-12-20T11:58:41.3405270Z dpkg  1.23.12  (3.2MB)
+2026-12-20T11:58:41.3407450Z [34m==>[0m [1mWould install 1 dependency for ldid:[0m
+2026-12-20T11:58:41.3408020Z libplist 2.8.1
+2026-12-20T11:58:41.3717140Z [34m==>[0m [1mWould install 2 dependencies for dpkg:[0m
+2026-12-20T11:58:41.3717960Z gpatch  2.8.1
+2026-12-20T11:58:41.3718600Z libmd   1.3.0
+2026-12-20T11:58:41.3982770Z [32m==>[0m [1mFetching downloads for: [32mldid[39m, [32mmake[39m and [32mdpkg[39m[0m
+2026-12-20T11:58:41.8090470Z ✔︎ Bottle Manifest libplist (2.8.1)
+2026-12-20T11:58:41.9472860Z ✔︎ Bottle Manifest gpatch (2.8.1)
+2026-12-20T11:58:41.9623510Z ✔︎ Bottle Manifest libmd (1.3.0)
+2026-12-20T11:58:44.3975880Z ✔︎ Bottle ldid (2.1.5_2)
+2026-12-20T11:58:44.7715570Z ✔︎ Bottle make (4.4.1)
+2026-12-20T11:58:44.8649790Z ✔︎ Bottle libmd (1.3.0)
+2026-12-20T11:58:44.8852260Z ✔︎ Bottle libplist (2.8.1)
+2026-12-20T11:58:44.9320520Z ✔︎ Bottle gpatch (2.8.1)
+2026-12-20T11:58:44.9529560Z ✔︎ Bottle dpkg (1.23.12)
+2026-12-20T11:58:44.9756860Z [32m==>[0m [1mInstalling ldid dependency: [32mlibplist[39m (2.8.1)[0m
+2026-12-20T11:58:44.9858710Z [34m==>[0m [1mPouring libplist--2.8.1.arm64_tahoe.bottle.tar.gz[0m
+2026-12-20T11:58:46.5260710Z 🍺  /opt/homebrew/Cellar/libplist/2.8.1: 33 files, 665.4KB
+2026-12-20T11:58:46.5275090Z [32m==>[0m [1mInstalling [32mldid[39m[0m
+2026-12-20T11:58:46.5279710Z [34m==>[0m [1mPouring ldid--2.1.5_2.arm64_tahoe.bottle.tar.gz[0m
+2026-12-20T11:58:48.0391150Z 🍺  /opt/homebrew/Cellar/ldid/2.1.5_2: 6 files, 285.3KB
+2026-12-20T11:58:48.0459140Z [34m==>[0m [1mPouring make--4.4.1.arm64_tahoe.bottle.1.tar.gz[0m
+2026-12-20T11:58:49.7196110Z 🍺  /opt/homebrew/Cellar/make/4.4.1: 17 files, 1.3MB
+2026-12-20T11:58:49.7538500Z [32m==>[0m [1mInstalling dependencies for dpkg:[0m [32mgpatch[39m and [32mlibmd[39m[0m
+2026-12-20T11:58:49.7540600Z [32m==>[0m [1mInstalling dpkg dependency: [32mgpatch[39m (2.8.1)[0m
+2026-12-20T11:58:49.7569650Z [34m==>[0m [1mPouring gpatch--2.8.1.arm64_tahoe.bottle.tar.gz[0m
+2026-12-20T11:58:50.6455640Z 🍺  /opt/homebrew/Cellar/gpatch/2.8.1: 12 files, 400.4KB
+2026-12-20T11:58:50.6532780Z [32m==>[0m [1mInstalling dpkg dependency: [32mlibmd[39m (1.3.0)[0m
+2026-12-20T11:58:50.6536110Z [34m==>[0m [1mPouring libmd--1.3.0.arm64_tahoe.bottle.tar.gz[0m
+2026-12-20T11:58:52.9138280Z 🍺  /opt/homebrew/Cellar/libmd/1.3.0: 138 files, 1.1MB
+2026-12-20T11:58:52.9144450Z [32m==>[0m [1mInstalling [32mdpkg[39m[0m
+2026-12-20T11:58:52.9149990Z [34m==>[0m [1mPouring dpkg--1.23.12.arm64_tahoe.bottle.tar.gz[0m
+2026-12-20T11:58:55.0314100Z 🍺  /opt/homebrew/Cellar/dpkg/1.23.12: 646 files, 12.5MB
+2026-12-20T11:58:55.0388620Z [32m==>[0m [1mCaveats[0m
+2026-12-20T11:58:55.0392510Z [34m==>[0m [1mmake[0m
+2026-12-20T11:58:55.0394720Z GNU "make" has been installed as "gmake".
+2026-12-20T11:58:55.0397970Z If you need to use it as "make", you can add a "gnubin" directory
+2026-12-20T11:58:55.0399270Z to your PATH from your bashrc like:
+2026-12-20T11:58:55.0399800Z 
+2026-12-20T11:58:55.0400580Z     PATH="/opt/homebrew/opt/make/libexec/gnubin:$PATH"
+2026-12-20T11:58:55.0401590Z [34m==>[0m [1mdpkg[0m
+2026-12-20T11:58:55.0445650Z This installation of dpkg is not configured to install software, so
+2026-12-20T11:58:55.0502790Z commands such as `dpkg -i`, `dpkg --configure` will fail.
+2026-12-20T11:58:55.0609450Z ##[group]Run set -e
+2026-12-20T11:58:55.0609670Z [36;1mset -e[0m
+2026-12-20T11:58:55.0609830Z [36;1mrm -rf "$RUNNER_TEMP/theos"[0m
+2026-12-20T11:58:55.0610880Z [36;1mgit clone --recursive --depth 1 https://github.com/theos/theos.git "$RUNNER_TEMP/theos"[0m
+2026-12-20T11:58:55.0635610Z [36;1mecho "THEOS=$RUNNER_TEMP/theos" >> "$GITHUB_ENV"[0m
+2026-12-20T11:58:55.0636010Z [36;1mecho "$RUNNER_TEMP/theos/bin" >> "$GITHUB_PATH"[0m
+2026-12-20T11:58:55.0636580Z [36;1mmkdir -p "$RUNNER_TEMP/theos/sdks"[0m
+2026-12-20T11:58:55.0636880Z [36;1mcurl -fL --retry 3 -o "$RUNNER_TEMP/sdk.tar.xz" \[0m
+2026-12-20T11:58:55.0637500Z [36;1m  https://github.com/theos/sdks/releases/download/master-146e41f/iPhoneOS16.5.sdk.tar.xz[0m
+2026-12-20T11:58:55.0638260Z [36;1mtar -xf "$RUNNER_TEMP/sdk.tar.xz" -C "$RUNNER_TEMP/theos/sdks"[0m
+2026-12-20T11:58:55.0638680Z [36;1mls "$RUNNER_TEMP/theos/sdks"[0m
+2026-12-20T11:58:55.0679740Z shell: /bin/bash -e {0}
+2026-12-20T11:58:55.0679950Z ##[endgroup]
+2026-12-20T11:58:55.2375710Z Cloning into '/Users/runner/work/_temp/theos'...
+2026-12-20T11:58:56.1451470Z Submodule 'vendor/dm.pl' (https://github.com/theos/dm.pl.git) registered for path 'vendor/dm.pl'
+2026-12-20T11:58:56.1470800Z Submodule 'vendor/include' (https://github.com/theos/headers.git) registered for path 'vendor/include'
+2026-12-20T11:58:56.1480620Z Submodule 'vendor/lib' (https://github.com/theos/lib.git) registered for path 'vendor/lib'
+2026-12-20T11:58:56.1481560Z Submodule 'vendor/logos' (https://github.com/theos/logos.git) registered for path 'vendor/logos'
+2026-12-20T11:58:56.1482280Z Submodule 'vendor/nic' (https://github.com/theos/nic.git) registered for path 'vendor/nic'
+2026-12-20T11:58:56.1482980Z Submodule 'vendor/orion' (https://github.com/theos/orion.git) registered for path 'vendor/orion'
+2026-12-20T11:58:56.1483860Z Submodule 'vendor/swift-support' (https://github.com/theos/swift-support.git) registered for path 'vendor/swift-support'
+2026-12-20T11:58:56.1484910Z Submodule 'vendor/templates' (https://github.com/theos/templates.git) registered for path 'vendor/templates'
+2026-12-20T11:58:56.1605120Z Cloning into '/Users/runner/work/_temp/theos/vendor/dm.pl'...
+2026-12-20T11:58:56.5870470Z Cloning into '/Users/runner/work/_temp/theos/vendor/include'...
+2026-12-20T11:58:57.1169160Z Cloning into '/Users/runner/work/_temp/theos/vendor/lib'...
+2026-12-20T11:58:57.6256640Z Cloning into '/Users/runner/work/_temp/theos/vendor/logos'...
+2026-12-20T11:58:58.2005180Z Cloning into '/Users/runner/work/_temp/theos/vendor/nic'...
+2026-12-20T11:58:58.6198770Z Cloning into '/Users/runner/work/_temp/theos/vendor/orion'...
+2026-12-20T11:58:59.1484660Z Cloning into '/Users/runner/work/_temp/theos/vendor/swift-support'...
+2026-12-20T11:58:59.5548390Z Cloning into '/Users/runner/work/_temp/theos/vendor/templates'...
+2026-12-20T11:59:00.0844360Z Submodule path 'vendor/dm.pl': checked out 'd9a3b72e274226dd2823c0a7c1d6d05099f4f51c'
+2026-12-20T11:59:00.2075250Z Submodule path 'vendor/include': checked out 'f714f5cdd37dd11af2597d3b60c7e9fa1d09faf0'
+2026-12-20T11:59:00.2709850Z Submodule path 'vendor/lib': checked out '6f2af307568e6b8c52181d26314b0cd69ffaf188'
+2026-12-20T11:59:00.3177430Z Submodule path 'vendor/logos': checked out '365a4e7028234e90bc2cbc724e5c87607130d3b3'
+2026-12-20T11:59:00.3816740Z Submodule path 'vendor/nic': checked out '4e7adcbeac2e4636b91e2f76341adfe4c4d0ceec'
+2026-12-20T11:59:00.4501570Z Submodule path 'vendor/orion': checked out '762159dc214d5aafa2edfc7554c659fc3c658b5b'
+2026-12-20T11:59:00.4654810Z Submodule 'fishhook' (https://github.com/facebook/fishhook.git) registered for path 'vendor/orion/fishhook'
+2026-12-20T11:59:00.4858140Z Cloning into '/Users/runner/work/_temp/theos/vendor/orion/fishhook'...
+2026-12-20T11:59:00.9004010Z Submodule path 'vendor/orion/fishhook': checked out 'aadc161ac3b80db07a9908851839a17ba63a9eb1'
+2026-12-20T11:59:01.0138840Z Submodule path 'vendor/swift-support': checked out '4cf59ff04cdb2ceb27ea2228753e0497297b6182'
+2026-12-20T11:59:01.1051360Z Submodule path 'vendor/templates': checked out '6c3944e281c4726f1383755d0fbb642840312d28'
+2026-12-20T11:59:01.1351020Z   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+2026-12-20T11:59:01.1454520Z                                  Dload  Upload   Total   Spent    Left  Speed
+2026-12-20T11:59:01.1508140Z 
+2026-12-20T11:59:01.3117240Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+2026-12-20T11:59:01.3216720Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+2026-12-20T11:59:01.4527200Z 
+2026-12-20T11:59:01.5232580Z  41 16.6M   41 7020k    0     0  21.3M      0 --:--:-- --:--:-- --:--:-- 21.3M
+2026-12-20T11:59:01.5334730Z 100 16.6M  100 16.6M    0     0  43.2M      0 --:--:-- --:--:-- --:--:--  155M
+2026-12-20T11:59:05.1682310Z iPhoneOS16.5.sdk
+2026-12-20T11:59:05.1846850Z ##[group]Run set -e
+2026-12-20T11:59:05.1847180Z [36;1mset -e[0m
+2026-12-20T11:59:05.1847530Z [36;1mexport PATH="$THEOS/bin:$PATH"[0m
+2026-12-20T11:59:05.1847780Z [36;1mchmod +x layout/DEBIAN/postinst || true[0m
+2026-12-20T11:59:05.1848150Z [36;1mgmake clean || true[0m
+2026-12-20T11:59:05.1848500Z [36;1mgmake package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless DEBUG=0[0m
+2026-12-20T11:59:05.1901690Z shell: /bin/bash -e {0}
+2026-12-20T11:59:05.1902210Z env:
+2026-12-20T11:59:05.1902830Z   THEOS: /Users/runner/work/_temp/theos
+2026-12-20T11:59:05.1903550Z ##[endgroup]
+2026-12-20T11:59:11.5222550Z [0;36m==> [1;39mCleaning…[m
+2026-12-20T11:59:12.7808500Z [1;31m> [1;3;39mMaking all for tweak DSHPet…[m
+2026-12-20T11:59:14.5536280Z [0;31m==> [1;39mPreprocessing Tweak.xm…[m
+2026-12-20T11:59:14.5596100Z [0;31m==> [1;39mPreprocessing Tweak.xm…[m
+2026-12-20T11:59:16.7259450Z [0;32m==> [1;39mCompiling DSHPet/DSHPetCommon.m (arm64)…[m
+2026-12-20T11:59:16.8039370Z [0;32m==> [1;39mCompiling DSHPet/DSHPetCommon.m (arm64e)…[m
+2026-12-20T11:59:16.9124170Z [0;32m==> [1;39mCompiling DSHPet/DSHPetPhysics.m (arm64e)…[m
+2026-12-20T11:59:17.6692960Z [0;32m==> [1;39mCompiling DSHPet/DSHPetPlayer.m (arm64e)…[m
+2026-12-20T11:59:17.6797900Z [0;32m==> [1;39mCompiling DSHPet/DSHPetPlayer.m (arm64)…[m
+2026-12-20T11:59:17.7585200Z [0;32m==> [1;39mCompiling DSHPet/DSHPetPhysics.m (arm64)…[m
+2026-12-20T11:59:17.8436710Z [0;32m==> [1;39mCompiling DSHPet/DSHPetAnimator.m (arm64e)…[m
+2026-12-20T11:59:17.9109570Z [0;32m==> [1;39mCompiling DSHPet/DSHPetPetView.m (arm64)…[m
+2026-12-20T11:59:18.0238880Z [0;32m==> [1;39mCompiling DSHPet/DSHPetMenu.m (arm64e)…[m
+2026-12-20T11:59:18.0764760Z [0;32m==> [1;39mCompiling DSHPet/DSHPetAnimator.m (arm64)…[m
+2026-12-20T11:59:18.1170510Z [0;32m==> [1;39mCompiling DSHPet/DSHPetWindow.m (arm64e)…[m
+2026-12-20T11:59:18.1371940Z [0;32m==> [1;39mCompiling DSHPet/DSHPetPetView.m (arm64e)…[m
+2026-12-20T11:59:18.2290990Z [0;32m==> [1;39mCompiling DSHPet/DSHPetAnimTable.m (arm64e)…[m
+2026-12-20T11:59:18.2373310Z [0;32m==> [1;39mCompiling DSHPet/DSHPetMenu.m (arm64)…[m
+2026-12-20T11:59:18.2935420Z [0;32m==> [1;39mCompiling DSHPet/DSHPetToggle.m (arm64e)…[m
+2026-12-20T11:59:18.3136380Z [0;32m==> [1;39mCompiling DSHPet/DSHPetManager.m (arm64e)…[m
+2026-12-20T11:59:18.3193810Z [0;32m==> [1;39mCompiling DSHPet/DSHPetWindow.m (arm64)…[m
+2026-12-20T11:59:18.4192700Z [0;32m==> [1;39mCompiling DSHPet/DSHPetAnimTable.m (arm64)…[m
+2026-12-20T11:59:18.4393360Z [0;32m==> [1;39mCompiling DSHPet/DSHPetChat.m (arm64e)…[m
+2026-12-20T11:59:18.4999680Z [0;32m==> [1;39mCompiling DSHPet/DSHPetToggle.m (arm64)…[m
+2026-12-20T11:59:18.5712710Z [0;32m==> [1;39mCompiling DSHPet/DSHPetManager.m (arm64)…[m
+2026-12-20T11:59:18.5767060Z [0;32m==> [1;39mCompiling DSHPet/DSHPetChatBubble.m (arm64e)…[m
+2026-12-20T11:59:18.6270720Z [0;32m==> [1;39mCompiling DSHPet/DSHPetSpeechBubble.m (arm64e)…[m
+2026-12-20T11:59:18.6775660Z [0;32m==> [1;39mCompiling DSHPet/DSHPetChat.m (arm64)…[m
+2026-12-20T11:59:18.7191700Z [0;32m==> [1;39mCompiling DSHPet/DSHPetVoice.m (arm64e)…[m
+2026-12-20T11:59:18.8259080Z [0;32m==> [1;39mCompiling DSHPet/DSHPetSpeechBubble.m (arm64)…[m
+2026-12-20T11:59:18.8553750Z [0;32m==> [1;39mCompiling DSHPet/DSHPetChatBubble.m (arm64)…[m
+2026-12-20T11:59:18.9682110Z [0;32m==> [1;39mCompiling DSHPet/DSHPetVoice.m (arm64)…[m
+2026-12-20T11:59:20.7435500Z [0;32m==> [1;39mCompiling Tweak.xm (arm64)…[m
+2026-12-20T11:59:20.7840880Z [0;32m==> [1;39mCompiling Tweak.xm (arm64e)…[m
+2026-12-20T11:59:21.4661060Z ld: warning: -multiply_defined is obsolete
+2026-12-20T11:59:21.4661590Z [0;33m==> [1;39mLinking tweak DSHPet (arm64e)…[m
+2026-12-20T11:59:21.4667830Z ld: warning: -multiply_defined is obsolete
+2026-12-20T11:59:21.4668490Z [0;34m==> [1;39mGenerating debug symbols for DSHPet…[m
+2026-12-20T11:59:21.4673300Z [0;34m==> [1;39mStripping DSHPet (arm64e)…[m
+2026-12-20T11:59:21.4676980Z [0;33m==> [1;39mLinking tweak DSHPet (arm64)…[m
+2026-12-20T11:59:21.4678250Z [0;34m==> [1;39mGenerating debug symbols for DSHPet…[m
+2026-12-20T11:59:21.4679720Z [0;34m==> [1;39mStripping DSHPet (arm64)…[m
+2026-12-20T11:59:21.4775450Z [0;34m==> [1;39mMerging tweak DSHPet…[m
+2026-12-20T11:59:21.5529690Z [0;34m==> [1;39mSigning DSHPet…[m
+2026-12-20T11:59:21.6220810Z [1;31m> [1;3;39mMaking all for tool dshpet-respring…[m
+2026-12-20T11:59:23.2347290Z [0;32m==> [1;39mCompiling Respring/main.m (arm64)…[m
+2026-12-20T11:59:23.2548770Z [0;32m==> [1;39mCompiling Respring/main.m (arm64e)…[m
+2026-12-20T11:59:23.4043220Z ld: warning: -multiply_defined is obsolete
+2026-12-20T11:59:23.4043700Z [0;33m==> [1;39mLinking tool dshpet-respring (arm64e)…[m
+2026-12-20T11:59:23.4044370Z [0;34m==> [1;39mGenerating debug symbols for dshpet-respring…[m
+2026-12-20T11:59:23.4139180Z [0;34m==> [1;39mStripping dshpet-respring (arm64e)…[m
+2026-12-20T11:59:23.4140260Z ld: warning: -multiply_defined is obsolete
+2026-12-20T11:59:23.4141370Z [0;33m==> [1;39mLinking tool dshpet-respring (arm64)…[m
+2026-12-20T11:59:23.4151060Z [0;34m==> [1;39mGenerating debug symbols for dshpet-respring…[m
+2026-12-20T11:59:23.4151580Z [0;34m==> [1;39mStripping dshpet-respring (arm64)…[m
+2026-12-20T11:59:23.4177680Z [0;34m==> [1;39mMerging tool dshpet-respring…[m
+2026-12-20T11:59:23.4290080Z [0;34m==> [1;39mSigning dshpet-respring…[m
+2026-12-20T11:59:23.6358770Z [1;31m> [1;3;39mMaking stage for tweak DSHPet…[m
+2026-12-20T11:59:24.0398380Z [1;31m> [1;3;39mMaking stage for tool dshpet-respring…[m
+2026-12-20T11:59:25.3856420Z dm.pl: building package `com.jayden.dshpet:iphoneos-arm64' in `./packages/com.jayden.dshpet_1.9.0_iphoneos-arm64.deb'
+2026-12-20T11:59:25.4801630Z ##[group]Run set -e
+2026-12-20T11:59:25.4801970Z [36;1mset -e[0m
+2026-12-20T11:59:25.4802200Z [36;1mexport PATH="$THEOS/bin:$PATH"[0m
+2026-12-20T11:59:25.4802410Z [36;1mmkdir -p App/Shared[0m
+2026-12-20T11:59:25.4802730Z [36;1mcp DSHPet/*.h DSHPet/*.m App/Shared/[0m
+2026-12-20T11:59:25.4803010Z [36;1mcd App[0m
+2026-12-20T11:59:25.4803230Z [36;1mgmake clean || true[0m
+2026-12-20T11:59:25.4803620Z [36;1mgmake package FINALPACKAGE=1 DEBUG=0[0m
+2026-12-20T11:59:25.4850540Z shell: /bin/bash -e {0}
+2026-12-20T11:59:25.4850790Z env:
+2026-12-20T11:59:25.4851120Z   THEOS: /Users/runner/work/_temp/theos
+2026-12-20T11:59:25.4851420Z ##[endgroup]
+2026-12-20T11:59:26.0486670Z [0;36m==> [1;39mCleaning…[m
+2026-12-20T11:59:26.8091750Z [1;31m> [1;3;39mMaking all for application DSHPet…[m
+2026-12-20T11:59:27.2019640Z [0;35m==> [1;39mCopying resource directories into the application wrapper…[m
+2026-12-20T11:59:28.5148160Z [0;32m==> [1;39mCompiling DSHChat.m (arm64)…[m
+2026-12-20T11:59:29.0107590Z [1mDSHAgentViewController.m:375:1: [0m[0;1;31merror: [0m[1mivar '_busy' which backs the property is not referenced in this property's accessor [-Werror,-Wunused-property-ivar][0m
+2026-12-20T11:59:29.0108510Z [0;32m==> [1;39mCompiling DSHAgentViewController.m (arm64)…[m
+2026-12-20T11:59:29.0110610Z   375 | - (void)setBusy:(BOOL)busy {[0m
+2026-12-20T11:59:29.0111480Z       | [0;1;32m^
+2026-12-20T11:59:29.0117550Z [0m[1mDSHAgentViewController.m:128:28: [0m[0;1;36mnote: [0mproperty declared here[0m
+2026-12-20T11:59:29.0118110Z   128 | @property (nonatomic) BOOL busy;[0m
+2026-12-20T11:59:29.0118500Z       | [0;1;32m                           ^
+2026-12-20T11:59:29.0118890Z [0m1 error generated.
+2026-12-20T11:59:29.0119580Z gmake[3]: *** [/Users/runner/work/_temp/theos/makefiles/instance/rules.mk:305: /Users/runner/work/dshpet-tts-build/dshpet-tts-build/App/.theos/obj/arm64/DSHAgentViewController.m.4f5563f1.o] Error 1
+2026-12-20T11:59:29.0120340Z gmake[3]: *** Waiting for unfinished jobs....
+2026-12-20T11:59:29.2633570Z [0;32m==> [1;39mCompiling DSHChatViewController.m (arm64)…[m
+2026-12-20T11:59:29.7620860Z [0;32m==> [1;39mCompiling DSHAgent.m (arm64)…[m
+2026-12-20T11:59:29.7623510Z gmake[2]: *** [/Users/runner/work/_temp/theos/makefiles/instance/application.mk:50: /Users/runner/work/dshpet-tts-build/dshpet-tts-build/App/.theos/obj/arm64/DSHPet.app/DSHPet] Error 2
+2026-12-20T11:59:29.7628170Z gmake[1]: *** [/Users/runner/work/_temp/theos/makefiles/instance/application.mk:41: internal-application-all_] Error 2
+2026-12-20T11:59:29.7631480Z gmake: *** [/Users/runner/work/_temp/theos/makefiles/master/rules.mk:146: DSHPet.all.application.variables] Error 2
+2026-12-20T11:59:29.7649930Z ##[error]Process completed with exit code 2.
+2026-12-20T11:59:29.7786350Z Post job cleanup.
+2026-12-20T11:59:30.1170730Z [command]/opt/homebrew/bin/git version
+2026-12-20T11:59:30.1461100Z git version 2.56.1
+2026-12-20T11:59:30.1482150Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/8992d08c-39d1-48dc-923c-311a8e9db165/.gitconfig'
+2026-12-20T11:59:30.1488470Z Temporarily overriding HOME='/Users/runner/work/_temp/8992d08c-39d1-48dc-923c-311a8e9db165' before making global git config changes
+2026-12-20T11:59:30.1490640Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-20T11:59:30.1492530Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/dshpet-tts-build/dshpet-tts-build
+2026-12-20T11:59:30.1622560Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-20T11:59:30.1697590Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-20T11:59:30.2720400Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-20T11:59:30.2822860Z http.https://github.com/.extraheader
+2026-12-20T11:59:30.2831630Z [command]/opt/homebrew/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-20T11:59:30.2932740Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-20T11:59:30.3761210Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-20T11:59:30.3828990Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-20T11:59:30.4895160Z Cleaning up orphan processes
+2026-12-20T11:59:31.1405620Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

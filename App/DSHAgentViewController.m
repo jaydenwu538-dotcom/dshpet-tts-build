@@ -373,7 +373,7 @@ typedef NS_ENUM(NSInteger, DSHAgentItemKind) {
 }
 
 - (void)setBusy:(BOOL)busy {
-    self.busy = busy;
+    _busy = busy;
     self.textField.enabled = !busy;
     self.sendButton.enabled = YES;
     [self.sendButton setTitle:(busy ? @"停止" : @"傳送") forState:UIControlStateNormal];
