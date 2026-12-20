@@ -4,7 +4,6 @@
 //
 
 #import "DSHAgent.h"
-#import "DSHChat.h"
 
 #import <UIKit/UIKit.h>
 #import <Vision/Vision.h>
@@ -20,6 +19,12 @@
 static const NSInteger kDSHAgentMaxSteps = 12;
 static const NSUInteger kDSHAgentHistoryLimit = 12;
 static const NSTimeInterval kDSHAgentRequestTimeout = 200.0;
+
+// Agent 的設定檔與「對話」分開存，兩邊可以各用各的位址、模型與 Key。
+static NSString *const kDSHAgentConfigFile = @"/var/mobile/Documents/DSHPet-agent.conf";
+static NSString *const kDSHAgentKeyFile = @"/var/mobile/Documents/DSHPet-agent.key";
+static NSString *const kDSHAgentDefaultBaseURL = @"https://api.deepseek.com";
+static NSString *const kDSHAgentDefaultModel = @"deepseek-chat";
 
 @implementation DSHAgentEvent
 @end
@@ -125,6 +130,13 @@ static NSString * _Nullable DSHArgString(NSDictionary *args, NSString *key) {
 @property (nonatomic, strong) NSMutableArray<NSDictionary *> *history;
 @property (nonatomic, strong) NSURLSessionDataTask *currentTask;
 @property (nonatomic) BOOL stopRequested;
++ (NSString *)configPath;
++ (NSString *)keyPath;
++ (NSMutableDictionary *)loadConfig;
++ (void)saveConfig:(NSDictionary *)config;
++ (NSString *)stringForKey:(NSString *)key fallback:(NSString *)fallback;
++ (void)setString:(NSString *)value forKey:(NSString *)key;
++ (NSString *)trimTrailingSlash:(NSString *)s;
 @end
 
 @implementation DSHAgent
@@ -141,16 +153,120 @@ static NSString * _Nullable DSHArgString(NSDictionary *args, NSString *key) {
     return agent;
 }
 
+#pragma mark - Agent 自己的 API 設定
+
++ (NSString *)configPath {
+    NSFileManager *fm = [NSFileManager defaultManager];
+    NSString *dir = [kDSHAgentConfigFile stringByDeletingLastPathComponent];
+    if (![fm fileExistsAtPath:dir]) {
+        dir = NSTemporaryDirectory();
+        return [dir stringByAppendingPathComponent:@"DSHPet-agent.conf"];
+    }
+    return kDSHAgentConfigFile;
+}
+
++ (NSString *)keyPath {
+    NSString *dir = [[self configPath] stringByDeletingLastPathComponent];
+    return [dir stringByAppendingPathComponent:@"DSHPet-agent.key"];
+}
+
++ (NSMutableDictionary *)loadConfig {
+    NSData *data = [NSData dataWithContentsOfFile:[self configPath]];
+    if (data.length) {
+        id obj = [NSJSONSerialization JSONObjectWithData:data options:0 error:NULL];
+        if ([obj isKindOfClass:[NSDictionary class]]) return [obj mutableCopy];
+    }
+    return [NSMutableDictionary dictionary];
+}
+
++ (void)saveConfig:(NSDictionary *)config {
+    NSData *data = [NSJSONSerialization dataWithJSONObject:config options:0 error:NULL];
+    if (!data) return;
+    [data writeToFile:[self configPath] atomically:YES];
+    [[NSFileManager defaultManager] setAttributes:@{NSFilePosixPermissions: @0600}
+                                     ofItemAtPath:[self configPath]
+                                            error:NULL];
+}
+
++ (NSString *)stringForKey:(NSString *)key fallback:(NSString *)fallback {
+    id v = [self loadConfig][key];
+    if ([v isKindOfClass:[NSString class]] && [v length]) return v;
+    return fallback;
+}
+
++ (void)setString:(NSString *)value forKey:(NSString *)key {
+    NSMutableDictionary *cfg = [self loadConfig];
+    if (value.length) cfg[key] = value;
+    else [cfg removeObjectForKey:key];
+    [self saveConfig:cfg];
+}
+
++ (NSString *)trimTrailingSlash:(NSString *)s {
+    NSMutableString *m = [s mutableCopy] ?: [NSMutableString string];
+    while ([m hasSuffix:@"/"]) [m deleteCharactersInRange:NSMakeRange(m.length - 1, 1)];
+    return [m copy];
+}
+
++ (NSString *)baseURLString {
+    return [self stringForKey:@"baseURL" fallback:kDSHAgentDefaultBaseURL];
+}
+
++ (void)setBaseURLString:(NSString *)value {
+    [self setString:[self trimTrailingSlash:value] forKey:@"baseURL"];
+}
+
++ (NSString *)modelName {
+    return [self stringForKey:@"model" fallback:kDSHAgentDefaultModel];
+}
+
++ (void)setModelName:(NSString *)value {
+    [self setString:value forKey:@"model"];
+}
+
++ (nullable NSString *)apiKey {
+    NSString *path = [self keyPath];
+    NSString *s = [NSString stringWithContentsOfFile:path encoding:NSUTF8StringEncoding error:NULL];
+    s = [s stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
+    return s.length ? s : nil;
+}
+
++ (void)setAPIKey:(nullable NSString *)value {
+    NSString *path = [self keyPath];
+    NSString *trimmed = [value stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
+    if (!trimmed.length) {
+        [[NSFileManager defaultManager] removeItemAtPath:path error:NULL];
+        return;
+    }
+    [trimmed writeToFile:path atomically:YES encoding:NSUTF8StringEncoding error:NULL];
+    [[NSFileManager defaultManager] setAttributes:@{NSFilePosixPermissions: @0600}
+                                     ofItemAtPath:path
+                                            error:NULL];
+}
+
++ (BOOL)hasAPIKey {
+    return [self apiKey] != nil;
+}
+
++ (NSString *)endpointString {
+    return [[self baseURLString] stringByAppendingString:@"/chat/completions"];
+}
+
 + (BOOL)apiReady {
-    return [DSHChat isConfigured];
+    return [self hasAPIKey] && [self baseURLString].length > 0 && [self modelName].length > 0;
+}
+
++ (void)resetConfig {
+    NSFileManager *fm = [NSFileManager defaultManager];
+    [fm removeItemAtPath:[self configPath] error:NULL];
+    [fm removeItemAtPath:[self keyPath] error:NULL];
 }
 
 + (NSString *)apiStatusText {
-    if (![DSHChat isConfigured]) {
-        return [DSHChat hasAPIKey] ? @"API 配置不完整（缺位址或模型名）"
-                                   : @"還沒有 API Key：先到「對話 → API 設定」填好再回來";
+    if (![self apiReady]) {
+        return [self hasAPIKey] ? @"Agent 的 API 配置不完整（缺位址或模型名）"
+                                : @"還沒有 Agent 的 API Key：點右上角齒輪進「Agent 設定」填好";
     }
-    return [NSString stringWithFormat:@"%@ · %@", [DSHChat modelName], [DSHChat baseURLString]];
+    return [NSString stringWithFormat:@"%@ · %@", [self modelName], [self baseURLString]];
 }
 
 - (BOOL)isRunning {
@@ -596,7 +712,7 @@ static NSString *DSHTouchLine(int kind, double x, double y) {
 #pragma mark - API
 
 - (NSDictionary *)postCompletionWithMessages:(NSArray<NSDictionary *> *)messages error:(NSError **)error {
-    NSString *endpoint = [DSHChat endpointString];
+    NSString *endpoint = [DSHAgent endpointString];
     NSURL *url = [NSURL URLWithString:endpoint];
     if (!url) {
         if (error) *error = [NSError errorWithDomain:@"DSHAgent" code:1
@@ -604,7 +720,7 @@ static NSString *DSHTouchLine(int kind, double x, double y) {
         return nil;
     }
     NSDictionary *payload = @{
-        @"model": [DSHChat modelName],
+        @"model": [DSHAgent modelName],
         @"messages": messages,
         @"tools": [DSHAgent toolDefinitions],
         @"tool_choice": @"auto",
@@ -621,7 +737,7 @@ static NSString *DSHTouchLine(int kind, double x, double y) {
     req.HTTPMethod = @"POST";
     req.timeoutInterval = 90;
     [req setValue:@"application/json" forHTTPHeaderField:@"Content-Type"];
-    [req setValue:[NSString stringWithFormat:@"Bearer %@", [DSHChat apiKey] ?: @""] forHTTPHeaderField:@"Authorization"];
+    [req setValue:[NSString stringWithFormat:@"Bearer %@", [DSHAgent apiKey] ?: @""] forHTTPHeaderField:@"Authorization"];
     req.HTTPBody = body;
 
     NSURLSessionConfiguration *cfg = [NSURLSessionConfiguration ephemeralSessionConfiguration];

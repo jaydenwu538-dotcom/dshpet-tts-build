@@ -29,7 +29,7 @@ typedef NS_ENUM(NSInteger, DSHAgentEventType) {
 @end
 
 @interface DSHAgentConfig : NSObject
-/// 若不設定，預設沿用 DSHChat 的 API 設定（baseURL / model / API key）。
+/// 舊版殘留的資料模型，目前 Agent 的設定統一透過 DSHAgent 的類別方法讀寫。
 @property (nonatomic, copy, nullable) NSString *baseURL;
 @property (nonatomic, copy, nullable) NSString *model;
 @property (nonatomic, copy, nullable) NSString *apiKey;
@@ -39,8 +39,24 @@ typedef NS_ENUM(NSInteger, DSHAgentEventType) {
 
 + (instancetype)sharedAgent;
 
-/// 是否已經有可用的 API 配置（沿用 DSHChat 的設定）。
+#pragma mark - Agent 自己的 API 設定（與「對話」完全分開，存在 DSHPet-agent.conf / DSHPet-agent.key）
+
+/// 介面位址，例如 https://api.deepseek.com 或 https://api.openai.com/v1
++ (NSString *)baseURLString;
++ (void)setBaseURLString:(NSString *)value;
+/// 模型名，例如 deepseek-chat / gpt-4o-mini
++ (NSString *)modelName;
++ (void)setModelName:(NSString *)value;
+/// API Key 單獨存檔，權限 0600
++ (nullable NSString *)apiKey;
++ (void)setAPIKey:(nullable NSString *)value;
++ (BOOL)hasAPIKey;
+/// 拼出來的完整端點
++ (NSString *)endpointString;
+/// 是否已經有可用的 API 配置（只看 Agent 自己的設定）
 + (BOOL)apiReady;
+/// 還原 Agent 的預設設定（清除位址、模型、Key）
++ (void)resetConfig;
 /// 給人看的一句狀態（缺什麼）。
 + (NSString *)apiStatusText;
 

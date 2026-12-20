@@ -1,6 +1,6 @@
 Package: com.jayden.dshpet.installer
 Name: DSH 桌寵安裝器
-Version: 2.2.0
+Version: 2.3.0
 Architecture: iphoneos-arm64
 Description: DSHPet 安裝器 —— 把桌寵插件裝進 SpringBoard
 Maintainer: Jayden Wu

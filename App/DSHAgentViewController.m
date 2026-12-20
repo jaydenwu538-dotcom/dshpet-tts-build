@@ -5,9 +5,134 @@
 
 #import "DSHAgentViewController.h"
 #import "DSHAgent.h"
-#import "DSHChat.h"
 
-@interface DSHChatSettingsViewController : UITableViewController
+#pragma mark - Agent 專用設定頁（與「對話」設定完全分開）
+
+@interface DSHAgentSettingsViewController : UITableViewController
+@end
+
+@implementation DSHAgentSettingsViewController
+
+- (instancetype)init {
+    return [super initWithStyle:UITableViewStyleInsetGrouped];
+}
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    self.title = @"Agent 設定";
+}
+
+- (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView { return 2; }
+
+- (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
+    if (section == 0) return @"Agent 的 API（獨立設定）";
+    return @"其他";
+}
+
+- (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section {
+    if (section == 0) {
+        return @"這裡的位址、模型與 Key 只給 Agent 使用，和「對話」的設定完全分開存。\n"
+               @"介面位址填到 /v1 為止，例如 https://api.openai.com/v1；DeepSeek 用 https://api.deepseek.com。\n"
+               @"Key 存在 /var/mobile/Documents/DSHPet-agent.key（權限 0600），不寫進偏好設定。";
+    }
+    return @"只清除 Agent 自己的位址、模型與 Key，還原成預設值；不會影響「對話」的設定。";
+}
+
+- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
+    if (section == 0) return 3;   // 介面地址 / 模型 / API Key
+    return 1;                     // 還原預設
+}
+
+- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
+    UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:@"cell"];
+    if (!cell) cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:@"cell"];
+    cell.textLabel.font = [UIFont systemFontOfSize:16.0];
+    cell.textLabel.textColor = [UIColor labelColor];
+    cell.detailTextLabel.font = [UIFont systemFontOfSize:12.0];
+    cell.detailTextLabel.textColor = [UIColor secondaryLabelColor];
+    cell.detailTextLabel.numberOfLines = 0;
+    cell.selectionStyle = UITableViewCellSelectionStyleDefault;
+
+    if (indexPath.section == 0) {
+        if (indexPath.row == 0) {
+            cell.textLabel.text = @"介面地址";
+            cell.detailTextLabel.text = [DSHAgent baseURLString];
+        } else if (indexPath.row == 1) {
+            cell.textLabel.text = @"模型";
+            cell.detailTextLabel.text = [DSHAgent modelName];
+        } else {
+            cell.textLabel.text = @"API Key";
+            cell.detailTextLabel.text = [DSHAgent hasAPIKey] ? @"已設定（點一下可以改或清除）" : @"尚未設定";
+            cell.textLabel.textColor = [DSHAgent hasAPIKey] ? [UIColor labelColor] : [UIColor systemOrangeColor];
+        }
+        return cell;
+    }
+
+    cell.textLabel.text = @"還原 Agent 預設設定";
+    cell.textLabel.textColor = [UIColor systemRedColor];
+    cell.detailTextLabel.text = nil;
+    return cell;
+}
+
+- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+    [tableView deselectRowAtIndexPath:indexPath animated:YES];
+
+    if (indexPath.section == 1) {
+        [DSHAgent resetConfig];
+        [self.tableView reloadData];
+        return;
+    }
+
+    if (indexPath.row == 0) {
+        [self promptWithTitle:@"Agent 介面地址"
+                      current:[DSHAgent baseURLString]
+                   isSecret:NO
+                      apply:^(NSString *value) {
+            [DSHAgent setBaseURLString:value];
+            [self.tableView reloadData];
+        }];
+    } else if (indexPath.row == 1) {
+        [self promptWithTitle:@"Agent 模型"
+                      current:[DSHAgent modelName]
+                   isSecret:NO
+                      apply:^(NSString *value) {
+            [DSHAgent setModelName:value];
+            [self.tableView reloadData];
+        }];
+    } else {
+        [self promptWithTitle:@"Agent API Key"
+                      current:nil
+                   isSecret:YES
+                      apply:^(NSString *value) {
+            [DSHAgent setAPIKey:value];
+            [self.tableView reloadData];
+        }];
+    }
+}
+
+- (void)promptWithTitle:(NSString *)title
+                current:(NSString *)current
+               isSecret:(BOOL)isSecret
+                  apply:(void (^)(NSString *value))apply {
+    UIAlertController *alert = [UIAlertController alertControllerWithTitle:title
+                                                                   message:nil
+                                                            preferredStyle:UIAlertControllerStyleAlert];
+    [alert addTextFieldWithConfigurationHandler:^(UITextField *tf) {
+        tf.text = current;
+        tf.secureTextEntry = isSecret;
+        tf.autocapitalizationType = UITextAutocapitalizationTypeNone;
+        tf.autocorrectionType = UITextAutocorrectionTypeNo;
+        tf.clearButtonMode = UITextFieldViewModeWhileEditing;
+        tf.font = [UIFont monospacedSystemFontOfSize:13.0 weight:UIFontWeightRegular];
+    }];
+    [alert addAction:[UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil]];
+    [alert addAction:[UIAlertAction actionWithTitle:@"好" style:UIAlertActionStyleDefault handler:^(UIAlertAction *a) {
+        NSString *value = alert.textFields.firstObject.text;
+        apply(value ?: @"");
+    }]];
+    [self presentViewController:alert animated:YES completion:nil];
+}
+
 @end
 
 typedef NS_ENUM(NSInteger, DSHAgentItemKind) {
@@ -151,11 +276,12 @@ typedef NS_ENUM(NSInteger, DSHAgentItemKind) {
     [super viewDidLoad];
     self.title = @"Agent";
     self.view.backgroundColor = [UIColor systemGroupedBackgroundColor];
+    UIBarButtonItem *gear = [[UIBarButtonItem alloc] initWithImage:[UIImage systemImageNamed:@"gearshape"] style:UIBarButtonItemStylePlain target:self action:@selector(settingsTapped)];
+    gear.accessibilityLabel = @"Agent 設定";
     self.navigationItem.rightBarButtonItems = @[
-        [[UIBarButtonItem alloc] initWithImage:[UIImage systemImageNamed:@"gearshape"] style:UIBarButtonItemStylePlain target:self action:@selector(settingsTapped)],
+        gear,
         [[UIBarButtonItem alloc] initWithImage:[UIImage systemImageNamed:@"trash"] style:UIBarButtonItemStylePlain target:self action:@selector(clearTapped)],
     ];
-    self.navigationItem.rightBarButtonItem.accessibilityLabel = @"對話與 API 設定";
 
     self.hintLabel = [UILabel new];
     self.hintLabel.translatesAutoresizingMaskIntoConstraints = NO;
@@ -381,7 +507,7 @@ typedef NS_ENUM(NSInteger, DSHAgentItemKind) {
 }
 
 - (void)settingsTapped {
-    [self.navigationController pushViewController:[DSHChatSettingsViewController new] animated:YES];
+    [self.navigationController pushViewController:[DSHAgentSettingsViewController new] animated:YES];
 }
 
 - (void)clearTapped {
